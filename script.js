@@ -1,17 +1,23 @@
 const formulario = document.getElementById("form-relato");
 const lista = document.getElementById("lista-alertas");
+const filtro = document.getElementById("filtro-bairro");
 
 let alertas = JSON.parse(localStorage.getItem("alertas")) || [];
 
 function mostrarAlertas() {
+    const termo = filtro.value.toLowerCase();
     lista.innerHTML = "";
 
-    alertas.forEach(function (alerta) {
-        const item = document.createElement("li");
-        item.className = "risco-" + alerta.gravidade;
-        item.textContent = alerta.bairro + " - " + alerta.ponto + " (" + alerta.gravidade + "): " + alerta.descricao;
-        lista.appendChild(item);
-    });
+    alertas
+        .filter(function (alerta) {
+            return alerta.bairro.toLowerCase().includes(termo);
+        })
+        .forEach(function (alerta) {
+            const item = document.createElement("li");
+            item.className = "risco-" + alerta.gravidade;
+            item.textContent = alerta.bairro + " - " + alerta.ponto + " (" + alerta.gravidade + "): " + alerta.descricao;
+            lista.appendChild(item);
+        });
 }
 
 formulario.addEventListener("submit", function (evento) {
@@ -28,9 +34,9 @@ formulario.addEventListener("submit", function (evento) {
     localStorage.setItem("alertas", JSON.stringify(alertas));
 
     mostrarAlertas();
-    formulario.requestFullscreen();
+    formulario.reset();
 });
 
-mostrarAlertas();
+filtro.addEventListener("input", mostrarAlertas);
 
-
+mostrarAlertas();;
