@@ -21,7 +21,26 @@
      </header>
      <main>
         <section>
-           <h2>Reportar alagamento</h2>  
+           <h2>Reportar alagamento</h2> 
+          <form id="form-relato">
+            <label for="bairro">bairro</label>
+            <input type="text" id="bairro" name="bairro" placeholder="Ex.: Centro" required>
+
+            <label for="ponto"> Rua ou ponto de referência</label>
+            <input type="text" id="ponto" name="ponto" placeholder="Ex. Av. Constantino Nery, perto do estádio" required>
+
+            <label for="gravidade">gravidade</label>
+            <select id="gravidade" name="gravidade" required>
+            <option value="baixo">Baixo</option>
+            <option value="medio">Médio</option>
+            <option value="alto">Alto</option>
+          </select>
+
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" rows="3" placeholder="Descreva a situação do alagamento" required></textarea>
+            <button type="submit">Enviar Alerta</button>
+          </form>
+
         </section>
 
         <section>
