@@ -23,3 +23,24 @@ section {
     border-radius: 12px;
     margin-bottom: 20px;
 }
+
+#lista-alertas li {
+    padding: 10px;
+    margin-bottom: 8px;
+    list-style: none;
+}
+
+.risco-baixo {
+    background-color: #d9f2d9;
+    border-left: 6px solid green;
+}
+
+.risco-medio {
+    background-color: #fff3cd;
+    border-left: 6px solid orange;
+}
+
+.risco-alto {
+   background-color: #f8d7da;
+   border-left: 6px solid red; 
+}

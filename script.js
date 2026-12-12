@@ -8,6 +8,7 @@ function mostrarAlertas() {
 
     alertas.forEach(function (alerta) {
         const item = document.createElement("li");
+        item.className = "risco-" + alerta.gravidade;
         item.textContent = alerta.bairro + " - " + alerta.ponto + " (" + alerta.gravidade + "): " + alerta.descricao;
         lista.appendChild(item);
     });
@@ -31,3 +32,5 @@ formulario.addEventListener("submit", function (evento) {
 });
 
 mostrarAlertas();
+
+
