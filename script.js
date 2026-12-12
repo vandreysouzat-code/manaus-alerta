@@ -1,17 +1,33 @@
 const formulario = document.getElementById("form-relato");
 const lista = document.getElementById("lista-alertas");
 
-formulario.addEventListener("submit",function (evento) {
+let alertas = JSON.parse(localStorage.getItem("alertas")) || [];
+
+function mostrarAlertas() {
+    lista.innerHTML = "";
+
+    alertas.forEach(function (alerta) {
+        const item = document.createElement("li");
+        item.textContent = alerta.bairro + " - " + alerta.ponto + " (" + alerta.gravidade + "): " + alerta.descricao;
+        lista.appendChild(item);
+    });
+}
+
+formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
-    const bairro = document.getElementById("bairro").value;
-    const ponto = document.getElementById("ponto").value;
-    const gravidade = document.getElementById("gravidade").value;
-    const descricao = document.getElementById("descricao").value;
+    const novoAlerta = {
+        bairro: document.getElementById("bairro").value,
+        ponto: document.getElementById("ponto").value,
+        gravidade: document.getElementById("gravidade").value,
+        descricao: document.getElementById("descricao").value
+    };
 
-    const item = document.createElement("li");
-    item.textContent = bairro + " - " + ponto + " (" + gravidade + "): " + descricao;
+    alertas.unshift(novoAlerta);
+    localStorage.setItem("alertas", JSON.stringify(alertas));
 
-    lista.prepend(item);
-    formulario.reset();
+    mostrarAlertas();
+    formulario.requestFullscreen();
 });
+
+mostrarAlertas();
