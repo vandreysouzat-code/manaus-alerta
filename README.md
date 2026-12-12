@@ -17,4 +17,8 @@ Quando chove forte em Manaus, muitas pessoas saem de casa sem saber quais ruas e
 Projeto  em desenvolvimento, criado como simulação de hackathon.
 
 ## Autor
+<<<<<<< HEAD
 Victor Andrey
+=======
+Victor Andrey'
+>>>>>>> 69bbd1c (style: adiciona identidade visual inicial)
